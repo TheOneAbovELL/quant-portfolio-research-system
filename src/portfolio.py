@@ -1,19 +1,15 @@
 import numpy as np
+from sklearn.covariance import LedoitWolf
 from scipy.optimize import minimize
-
-
 # -------------------------------------------------
 # 1. Portfolio Performance
 # -------------------------------------------------
-
 def portfolio_performance(weights, mean_returns, cov_matrix):
     portfolio_return = np.dot(weights, mean_returns)
     portfolio_volatility = np.sqrt(
         np.dot(weights.T, np.dot(cov_matrix, weights))
     )
     return portfolio_return, portfolio_volatility
-
-
 # -------------------------------------------------
 # 2. Monte Carlo Simulation
 # -------------------------------------------------
@@ -108,3 +104,37 @@ def minimize_variance(mean_returns, cov_matrix):
     )
 
     return result.x
+
+# -------------------------------------------------
+# Shrinkage Covariance Estimation
+# -------------------------------------------------
+
+def shrinkage_covariance(returns):
+
+    lw = LedoitWolf()
+    lw.fit(returns)
+
+    # Annualize covariance
+    return lw.covariance_ * 252
+
+# -------------------------------------------------
+# EWMA Covariance Estimation
+# -------------------------------------------------
+
+def ewma_covariance(returns, lambda_decay=0.94):
+
+    returns_array = returns.values
+    T, N = returns_array.shape
+
+    # Initialize with sample covariance
+    cov_matrix = np.cov(returns_array, rowvar=False)
+
+    for t in range(1, T):
+        r_t = returns_array[t].reshape(-1, 1)
+        cov_matrix = (
+            lambda_decay * cov_matrix
+            + (1 - lambda_decay) * (r_t @ r_t.T)
+        )
+
+    # Annualize
+    return cov_matrix * 252
