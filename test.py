@@ -6,7 +6,12 @@ from src.portfolio import maximize_sharpe_ratio
 from src.backtest import rolling_backtest, equal_weight_backtest
 
 
-tickers = ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS"]
+tickers = [
+"RELIANCE.NS","TCS.NS","HDFCBANK.NS","INFY.NS","ICICIBANK.NS",
+"KOTAKBANK.NS","LT.NS","ITC.NS","HINDUNILVR.NS","SBIN.NS",
+"BHARTIARTL.NS","AXISBANK.NS","ASIANPAINT.NS","MARUTI.NS","SUNPHARMA.NS",
+"TITAN.NS","ULTRACEMCO.NS","WIPRO.NS","NESTLEIND.NS","POWERGRID.NS"
+]
 
 prices = fetch_stock_data(tickers)
 returns = calculate_daily_returns(prices)

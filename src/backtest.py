@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 
+from src.alpha_models import momentum_signal
 
 # -------------------------------------------------
 # Covariance Selector
@@ -38,7 +39,14 @@ def rolling_backtest(returns, optimizer_func, window_size=504, cov_method="sampl
         train_data = returns.iloc[i - window_size:i]
         test_data = returns.iloc[i + 1]
 
-        mean_returns = train_data.mean() * 252
+        momentum = momentum_signal(train_data)
+
+# use latest momentum estimate as expected return
+        from src.alpha_models import get_alpha_signal
+
+        alpha_signal = get_alpha_signal(train_data, model="blended")
+
+        mean_returns = alpha_signal.iloc[-1].fillna(0)
         cov_matrix = get_covariance_matrix(train_data, method=cov_method)
 
         weights = optimizer_func(mean_returns, cov_matrix)
