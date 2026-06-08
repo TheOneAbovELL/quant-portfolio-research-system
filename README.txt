@@ -25,3 +25,6 @@ This project implements a professional-grade portfolio optimization and rolling 
 - Transaction costs
 - Risk parity
 - ML forecasting models
+
+
+now help me one thing.. for all the experiments from 1 to 12 give me all the codes you provided me in sequential maner with heading just nothing else in both code format and all combined in a pdf format too
